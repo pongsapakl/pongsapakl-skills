@@ -31,16 +31,27 @@ independent of the file contract.
 
 ## Design
 
-**Read-only, always.** It never commits, never writes docs, never edits. It
-reports and points at whatever handles each item — `/handover:end` for logging,
-a commit for uncommitted work. That's what makes it safe to run mid-session.
+**It reads the transcript, not its memory.** Long sessions get compacted, and
+the early requests are the ones that drop out. So it lists every user message
+and how each assistant turn ended from the transcript on disk, and checks each
+request, idea, offer and question for proof of how it ended.
 
-**It runs when you're done, so it has to be short.** Verdict line, then one line
-per item, capped at five. Every item carries a disposition decided in advance —
-`DO` (an action before closing), `WRITE` (must survive), `DROP` (safe to
-neglect), or `?` (your call, with a recommendation attached) — so closing out is confirming, not triaging.
+**Nothing may depend on reopening the session.** It runs right before a session
+is archived, so every open item ends one of four ways: done now, written where
+the next session will look, handed to you, or dropped on your word. Written
+down is not the same as closed: if someone still has to act, it stays in the
+report.
 
-**It must be willing to say "safe to close."** The obvious failure mode is
+**It tidies up itself and asks only about decisions.** Its own scratch, a line
+it made stale, a decision you already made: it handles those within the
+project's rules and says so in one line. It never pushes, deletes anything that
+isn't its own scratch, messages a person, or touches another session's files.
+
+**It runs when you're done, so it has to be short.** Verdict line, numbered
+items capped at five, each in plain words with a recommendation, then a 3–5
+line note on where things stand for when you come back.
+
+**It must be willing to say "safe to archive."** The obvious failure mode is
 inventing loose ends to look thorough. Pre-existing backlog isn't a loose end;
 "could be improved" isn't outstanding. An item only counts if a future session
 would be worse off not knowing it.
