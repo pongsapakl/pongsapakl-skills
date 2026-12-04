@@ -1,6 +1,6 @@
 {
   "name": "session",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Skills that operate on the conversation and the work it produced rather than on project files — checking whether a session can be closed cleanly, auditing a piece of work with independent fresh-context reviewers, and babysitting a long-running job with adaptive polling.",
   "author": {
     "name": "Pongsapak Lueangratana"
